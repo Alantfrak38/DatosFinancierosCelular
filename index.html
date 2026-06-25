@@ -1,0 +1,326 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Información del Negocio</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+    padding:15px;
+}
+
+.contenedor{
+    max-width:700px;
+    margin:auto;
+}
+
+.titulo-principal{
+    background:#4a4a4a;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:22px;
+    font-weight:bold;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.tarjeta{
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.tarjeta h2{
+    margin-bottom:15px;
+    color:#333;
+    border-bottom:2px solid #ddd;
+    padding-bottom:8px;
+}
+
+.campo{
+    margin-bottom:12px;
+}
+
+label{
+    display:block;
+    margin-bottom:4px;
+    font-weight:bold;
+    color:#444;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+}
+
+.resultado{
+    background:#c00000;
+    color:white;
+    padding:12px;
+    border-radius:6px;
+    text-align:right;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.resultado-verde{
+    background:#006400;
+    color:white;
+    padding:12px;
+    border-radius:6px;
+    text-align:right;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.total{
+    background:#333;
+    color:white;
+    padding:12px;
+    border-radius:6px;
+    text-align:right;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.resumen{
+    background:#eef7ff;
+    border-left:5px solid #0078d7;
+    padding:15px;
+    border-radius:6px;
+    margin-top:15px;
+    line-height:1.5;
+}
+
+@media (min-width:768px){
+
+    .dos-columnas{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div class="titulo-principal">
+    INFORMACIÓN DEL NEGOCIO
+</div>
+
+<div class="dos-columnas">
+
+    <!-- ESTADO DE RESULTADOS -->
+    <div class="tarjeta">
+
+        <h2>Estado de Resultados</h2>
+
+        <div class="campo">
+            <label>Ventas</label>
+            <input type="number" id="ventas" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Costo de Mercancía</label>
+            <input type="number" id="mercancia" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Utilidad Bruta</label>
+            <div class="resultado" id="utilidadBruta">$0.00</div>
+        </div>
+
+        <div class="campo">
+            <label>Gastos Generales</label>
+            <div class="resultado" id="gastosGenerales">$0.00</div>
+        </div>
+
+        <div class="campo">
+            <label>Utilidad antes del Pago a Microcrédito</label>
+            <div class="resultado" id="antesMicrocredito">$0.00</div>
+        </div>
+
+        <div class="campo">
+            <label>Etapa del Crédito</label>
+
+            <select id="etapa" onchange="calcular()">
+                <option value="0">Seleccione una etapa</option>
+                <option value="950">Etapa 1</option>
+                <option value="1163.32">Etapa 2</option>
+                <option value="1410">Etapa 3</option>
+                <option value="1635.76">Etapa 4</option>
+                <option value="1946.68">Etapa 5</option>
+                <option value="2136">Etapa 6</option>
+                <option value="2412.92">Etapa 7</option>
+                <option value="2530.68">Etapa 8</option>
+                <option value="2657.68">Etapa 9</option>
+                <option value="2742.16">Etapa 10</option>
+                <option value="2820">Etapa 11</option>
+                <option value="2966.68">Etapa 12</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <label>Pago Microcrédito</label>
+            <div class="resultado" id="pagoMicrocredito">$0.00</div>
+        </div>
+
+        <div class="campo">
+            <label>Ahorro Semanal</label>
+            <input type="number" id="ahorro" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Utilidad Neta</label>
+            <div class="resultado-verde" id="utilidadNeta">$0.00</div>
+        </div>
+
+    </div>
+
+    <!-- GASTOS -->
+    <div class="tarjeta">
+
+        <h2>Gastos Generales</h2>
+
+        <div class="campo">
+            <label>Sueldos</label>
+            <input type="number" class="gasto" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Pago de Servicios</label>
+            <input type="number" class="gasto" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Renta</label>
+            <input type="number" class="gasto" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Combustible</label>
+            <input type="number" class="gasto" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Mantenimiento y Limpieza</label>
+            <input type="number" class="gasto" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Impuestos</label>
+            <input type="number" class="gasto" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Otros</label>
+            <input type="number" class="gasto" value="0" oninput="calcular()">
+        </div>
+
+        <div class="campo">
+            <label>Total Gastos</label>
+            <div class="total" id="totalGastos">$0.00</div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="tarjeta">
+
+    <h2>Diagnóstico Automático</h2>
+
+    <div class="resumen" id="resumen">
+        Capture la información para generar el análisis.
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+function moneda(valor){
+    return valor.toLocaleString('es-MX',{
+        style:'currency',
+        currency:'MXN'
+    });
+}
+
+function calcular(){
+
+    let ventas = parseFloat(document.getElementById('ventas').value) || 0;
+    let mercancia = parseFloat(document.getElementById('mercancia').value) || 0;
+    let ahorro = parseFloat(document.getElementById('ahorro').value) || 0;
+    let pagoMicrocredito = parseFloat(document.getElementById('etapa').value) || 0;
+
+    let gastos = 0;
+
+    document.querySelectorAll('.gasto').forEach(campo=>{
+        gastos += parseFloat(campo.value) || 0;
+    });
+
+    let utilidadBruta = ventas - mercancia;
+    let antesMicrocredito = utilidadBruta - gastos;
+    let utilidadNeta = antesMicrocredito - pagoMicrocredito - ahorro;
+
+    document.getElementById('utilidadBruta').innerHTML = moneda(utilidadBruta);
+    document.getElementById('gastosGenerales').innerHTML = moneda(gastos);
+    document.getElementById('antesMicrocredito').innerHTML = moneda(antesMicrocredito);
+    document.getElementById('pagoMicrocredito').innerHTML = moneda(pagoMicrocredito);
+    document.getElementById('utilidadNeta').innerHTML = moneda(utilidadNeta);
+    document.getElementById('totalGastos').innerHTML = moneda(gastos);
+
+    let resumen = "";
+
+    if(utilidadNeta > 0){
+        resumen =
+        "El negocio presenta una utilidad neta mensual de <strong>" +
+        moneda(utilidadNeta) +
+        "</strong>, por lo que aparentemente genera recursos suficientes para cubrir sus gastos y obligaciones financieras.";
+    }
+    else if(utilidadNeta === 0){
+        resumen =
+        "El negocio opera en punto de equilibrio, sin generar utilidad neta.";
+    }
+    else{
+        resumen =
+        "El negocio presenta una pérdida estimada de <strong>" +
+        moneda(Math.abs(utilidadNeta)) +
+        "</strong>, por lo que podría existir riesgo para cumplir con sus compromisos financieros.";
+    }
+
+    document.getElementById('resumen').innerHTML = resumen;
+
+}
+
+calcular();
+
+</script>
+
+</body>
+</html>
+```
